@@ -15,11 +15,9 @@
 $link-color-base: "" !default;
 $theme-colors: () !default;
 
-/* variables needed from Bootstrap */
-
 $white:    #fff !default;
 $black:    #000 !default;
-$primary:       #0d6efd !default;
+$primary:       #0250C5 !default;
 
 $min-contrast-ratio:   4.5 !default;
 $color-contrast-dark:      $black !default;
@@ -29,7 +27,7 @@ $component-active-color:      $white !default;
 $component-active-bg:         $primary !default;
 
 $link-shade-percentage:                   20% !default;
-$link-hover-color:                        shift-color($link-color, $link-shade-percentage) !default;
+$link-hover-color:                        shift-color($link-color-base, $link-shade-percentage) !default;
 
 $btn-focus-width:             .25rem !default;
 
@@ -48,7 +46,7 @@ $btn-active-border-tint-amount:   10% !default;
 
 // Tint a color: mix a color with white
 @function tint-color($color, $weight) {
-    @return mix(white, $color, $weight);
+    @return color.mix(white, $color, $weight);
 }
 // Shade a color: mix a color with black
 @function shade-color($color, $weight) {
@@ -127,7 +125,7 @@ $_luminance-list: .0008 .001 .0011 .0013 .0015 .0017 .002 .0022 .0025 .0027 .003
 }
 // Return opaque color
 @function opaque($background, $foreground) {
-    @return mix(rgba($foreground, 1), $background, opacity($foreground) * 100%);
+    @return color.mix(rgba($foreground, 1), $background, color.channel($foreground, "alpha") * 100%);
 }
 // Return WCAG2.0 relative luminance
 @function luminance($color) {
@@ -236,11 +234,10 @@ $_luminance-list: .0008 .001 .0011 .0013 .0015 .0017 .002 .0022 .0025 .0027 .003
     }
     a#{$parent} {
         &:hover, &:focus {
-            color: color.scale($color, $lightness: -30%) !important;
+            color: color.adjust($color, $lightness: -15%) !important;
         }
     }  
 }
-
 /* bg-opacity classes needed to override */ 
 .bg-opacity-75 {
     --bs-bg-opacity: 0.75;
@@ -264,7 +261,7 @@ $_luminance-list: .0008 .001 .0011 .0013 .0015 .0017 .002 .0022 .0025 .0027 .003
     a#{$parent},
     button#{$parent} {
         &:hover, &:focus {
-            background-color: color.scale($color, $lightness: -20%) !important;
+            background-color: color.adjust($color, $lightness: -10%) !important;
         }
     }
 }

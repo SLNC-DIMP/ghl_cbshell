@@ -1,0 +1,19 @@
+{% comment %} 
+
+    Disclaimer for collection
+    Required disclaimer for any Library lists.
+
+    E.G. --> {% include index/disclaimer.html %}
+    
+    Options: 
+
+    - "btn-color" - a bootstrap color class to theme the buttons. Can be any bootstrap template color (e.g. info, success) or outline (e.g. outline-info, outline-success), including colors created in config-theme-colors. (optional, default "primary")
+    - "heading_level" = customize the level of the heading if necessary for accessibility, choose "h1", "h2", "h3", etc (optional, default "h2")
+
+{%- endcomment -%}
+<div class="card mb-3 border rounded p-4 bg-white">
+    <div class="card-body">
+        <{{ include.heading_level | default: 'h2' | strip }} class="card-title h5">Disclaimer</{{ include.heading_level | default: 'h2' | strip }}>
+        <p class="card-text">This list of resources is provided solely for informational or educational purposes. Neither the inclusion nor exclusion of any particular resource from this list constitutes an endorsement by the Library of NC or DNCR of the subject matter discussed therein. </p>
+    </div>
+</div>
